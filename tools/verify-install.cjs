@@ -1,0 +1,9 @@
+﻿// Read-only verification of the installed lesson database.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {connect,sourceRevision}=require('./connection.cjs');const {rowHash}=require('./common.cjs');
+(async()=>{const root=path.resolve(__dirname,'..');const manifest=JSON.parse(fs.readFileSync(path.join(root,'SOURCE_MANIFEST.json'),'utf8'));const p=await connect('TechMobile_SQLStudy_v2');try{
+for(const [name,n]of Object.entries(manifest.counts)){assert.match(name,/^[A-Za-z]+$/);const rows=(await p.request().query('SELECT * FROM dbo.['+name+']')).recordset;assert.equal(rows.length,n,name);assert.equal(rowHash(rows),manifest.tableSha256[name],name+' source hash');}
+const result=(await p.request().query("SELECT CONVERT(varchar(50),SERVERPROPERTY('ProductVersion')) SqlVersion,(SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0) Tables,(SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) Procedures,(SELECT COUNT(*) FROM sys.objects WHERE type IN('FN','IF','TF') AND is_ms_shipped=0) Functions,(SELECT COUNT(*) FROM sys.triggers WHERE is_ms_shipped=0) Triggers,(SELECT COUNT(*) FROM sys.triggers WHERE is_disabled=1) DisabledTriggers;")).recordsets;
+assert.equal(result[0][0].Tables,15);assert.equal(result[0][0].Procedures,8);assert.equal(result[0][0].Functions,3);assert.equal(result[0][0].Triggers,3);assert.equal(result[0][0].DisabledTriggers,0);
+const report={verifiedAt:new Date().toISOString(),database:'TechMobile_SQLStudy_v2',sourceRowsMatch:true,...result[0][0],SourceRevision:await sourceRevision(p)};fs.writeFileSync(path.join(root,'artifacts/installed-result.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}finally{await p.close()}})().catch(e=>{console.error(e.stack);process.exitCode=1});

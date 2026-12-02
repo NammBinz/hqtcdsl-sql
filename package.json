@@ -1,0 +1,26 @@
+﻿{
+  "name": "hqtcdsl-sql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài báo cáo SQL Server độc lập: nhập kho, đặt hàng, giao hàng và bảo hành",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node tools/test-study.cjs",
+    "test:bundle": "node tools/test-study.cjs --bundle --sqlcmd",
+    "verify:install": "node tools/verify-install.cjs",
+    "format:sql": "node tools/format-sql.cjs",
+    "package:sql": "node tools/package.cjs",
+    "build:procedures": "node tools/build-procedures.cjs",
+    "build:erd": "node tools/build-erd.cjs",
+    "export:project": "node tools/export-project.cjs"
+  },
+  "dependencies": {
+    "mssql": "12.7.14",
+    "msnodesqlv8": "4.5.0"
+  },
+  "overrides": {
+    "@azure/identity": "4.12.0",
+    "@azure/msal-node": { "uuid": "11.1.1" }
+  }
+}

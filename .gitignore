@@ -1,0 +1,7 @@
+﻿artifacts/
+node_modules/
+*.bak
+*.mdf
+*.ldf
+.env
+.env.*

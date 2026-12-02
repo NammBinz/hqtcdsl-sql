@@ -1,0 +1,52 @@
+{
+  "exportedAt": "2026-12-02T15:34:19.046Z",
+  "sourceDatabase": "TechMobile",
+  "sourceRevision": 7,
+  "scope": "all iPhone catalog; complete iPhone-only orders; devices except current assignments of excluded mixed orders",
+  "counts": {
+    "User": 4,
+    "Brand": 1,
+    "Category": 1,
+    "Product": 10,
+    "Variant": 103,
+    "Supplier": 0,
+    "PurchaseReceipt": 0,
+    "ReceiptLine": 0,
+    "Device": 222,
+    "SalesOrder": 22,
+    "OrderLine": 27,
+    "DeviceAllocation": 27,
+    "Warranty": 19,
+    "WarrantyClaim": 1,
+    "WarrantyClaimHistory": 5
+  },
+  "sourceIphoneDevices": 223,
+  "excludedCurrentDevices": 1,
+  "excludedMixedOrders": 4,
+  "missingCompletedAt": 6,
+  "sha256": "5c046094af28909fe1da6c94f27f3f0f62e2b48e86b4daee1a815c4a1c1fc5d7",
+  "tableSha256": {
+    "User": "5c61afb27808fef378ad689e99f97b4c352c2524e085c16896434a9195ff564e",
+    "Brand": "ad6f484f9979eb43a58a00fcb49ddf91abfc56b4c85dee77967386ac48d49143",
+    "Category": "19de8c4520c65d98dfdd4b8d8d6afdd7573d37c886cbab0e38324ee779add484",
+    "Product": "c4c840be35c1e30091b6a977ecc713ef4c2a6022062aee45f563ec19bfad798b",
+    "Variant": "67500af3f5b40df5bae428a88cce2746f126c8acb8de2825ce309b78b7d5cb52",
+    "Supplier": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PurchaseReceipt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ReceiptLine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Device": "e9b2392e6825e2b149a7da98456c5c7fa23087085c2f4a8e4be4c995ec2a811b",
+    "SalesOrder": "41557d0a114b474cf2c0c30bab31352a1b4befee61f83df6edae583b9d445c9e",
+    "OrderLine": "8b69c1439712fa6436cde5a9ab30702b82d6c97a767bf017ff86e20e9fe62e71",
+    "DeviceAllocation": "c1683cd4d8938400e65f8c7d6503fd3b9523b0a1cb6f8cf4af0f0d4bae997303",
+    "Warranty": "8b871e4ecfef938b99577bd0468c18b0496af0fea2f4a6a9522005ee4b1ba3d6",
+    "WarrantyClaim": "801dba2c07e195c1ec73d8332635626d1f8de16b551f56717c26a05a738cac0c",
+    "WarrantyClaimHistory": "f474d8c5b77c97e844da55a6405f180bac85d405bd61d45fa82898242e31830b"
+  },
+  "notes": [
+    "Supplier/PurchaseReceipt/ReceiptLine intentionally empty: no source records.",
+    "User full names, passwords, usernames, contacts and claim free-text are redacted; NULL means redacted where documented.",
+    "Source IDs, technical UUIDs, IMEIs and origins preserved.",
+    "Allocation/history UUIDs only derived when source relation/event has no ID.",
+    "Unknown cost/timestamps remain NULL; historicalOnly stays retired."
+  ]
+}
